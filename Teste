@@ -1,0 +1,98 @@
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- Criar a ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AutoDaniGUI"
+ScreenGui.Parent = PlayerGui
+
+-- Criar o Frame principal
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 350, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -175, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+MainFrame.BorderSizePixel = 0
+MainFrame.BackgroundTransparency = 0.1
+MainFrame.Parent = ScreenGui
+
+-- Adicionar cantos arredondados
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+-- Adicionar sombra
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(80, 80, 120)
+UIStroke.Thickness = 3
+UIStroke.Parent = MainFrame
+
+-- Título "Auto Dani"
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Name = "TitleLabel"
+TitleLabel.Size = UDim2.new(1, 0, 0, 60)
+TitleLabel.Position = UDim2.new(0, 0, 0, 0)
+TitleLabel.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+TitleLabel.Text = "🔄 AUTO DANI"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextSize = 24
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.BorderSizePixel = 0
+TitleLabel.Parent = MainFrame
+
+-- Cantos arredondados apenas no topo do título
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 12)
+TitleCorner.Parent = TitleLabel
+
+-- Descrição ou conteúdo abaixo do título
+local ContentLabel = Instance.new("TextLabel")
+ContentLabel.Name = "ContentLabel"
+ContentLabel.Size = UDim2.new(1, -40, 0, 100)
+ContentLabel.Position = UDim2.new(0, 20, 0, 70)
+ContentLabel.BackgroundTransparency = 1
+ContentLabel.Text = "Sistema Auto Dani ativo\n\nConfigurações e opções\ndisponíveis em breve..."
+ContentLabel.TextColor3 = Color3.fromRGB(200, 200, 220)
+ContentLabel.TextSize = 16
+ContentLabel.Font = Enum.Font.Gotham
+ContentLabel.TextXAlignment = Enum.TextXAlignment.Center
+ContentLabel.TextYAlignment = Enum.TextYAlignment.Center
+ContentLabel.Parent = MainFrame
+
+-- Botão de fechar
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"
+CloseButton.Size = UDim2.new(0, 120, 0, 35)
+CloseButton.Position = UDim2.new(0.5, -60, 0, 150)
+CloseButton.BackgroundColor3 = Color3.fromRGB(80, 80, 120)
+CloseButton.Text = "FECHAR"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 14
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.AutoButtonColor = true
+CloseButton.Parent = MainFrame
+
+-- Cantos arredondados no botão
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 8)
+ButtonCorner.Parent = CloseButton
+
+-- Evento para fechar a GUI
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Função para fechar a GUI pressionando ESC
+local UserInputService = game:GetService("UserInputService")
+local function onInputBegan(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.Escape then
+        ScreenGui:Destroy()
+    end
+end
+
+UserInputService.InputBegan:Connect(onInputBegan)
+
+print("🔄 GUI Auto Dani carregada com sucesso!")
